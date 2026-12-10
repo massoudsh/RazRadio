@@ -1,0 +1,147 @@
+{
+  "season": "فصل اول",
+  "phase": "در حال تولید",
+  "timezone": "Asia/Tehran",
+  "note": "این جدول پیشنهاد پخش فصل آزمایشی است؛ ساعت‌ها پس از نهایی‌شدن تولید و تأیید حقوق هر قسمت قطعی می‌شوند.",
+  "days": [
+    {
+      "id": "sat",
+      "name": "شنبه",
+      "weekday": 6,
+      "slots": [
+        {
+          "id": "sat-teaser",
+          "start": "18:00",
+          "minutes": 5,
+          "title": "پیش از دیوارها، صدا",
+          "kind": "teaser",
+          "status": "ready",
+          "episode": 0,
+          "summary": "تیزر کوتاه رادیو راز؛ معرفی صدا و دعوت به شنیدن فصل اول."
+        },
+        {
+          "id": "sat-e01",
+          "start": "19:00",
+          "minutes": 25,
+          "title": "قصه‌ای که فکر می‌کردم فقط برای من اتفاق افتاده",
+          "kind": "story",
+          "status": "in-production",
+          "episode": 1,
+          "summary": "یک تجربهٔ شخصی و این پرسش: شنیدن قصهٔ دیگری چطور احساس تنهایی‌مان را تغییر می‌دهد؟"
+        }
+      ]
+    },
+    {
+      "id": "sun",
+      "name": "یکشنبه",
+      "weekday": 0,
+      "slots": [
+        {
+          "id": "sun-e02",
+          "start": "20:00",
+          "minutes": 30,
+          "title": "کتابی که چراغی روشن کرد",
+          "kind": "talk",
+          "status": "in-production",
+          "episode": 2,
+          "summary": "گفت‌وگو دربارهٔ «ملاقات با راما»؛ کتابی که زاویهٔ دید یک خواننده را تغییر داد و از خودِ تجربهٔ خواندن می‌گوییم."
+        }
+      ]
+    },
+    {
+      "id": "mon",
+      "name": "دوشنبه",
+      "weekday": 1,
+      "slots": [
+        {
+          "id": "mon-music",
+          "start": "21:00",
+          "minutes": 45,
+          "title": "شب موسیقی",
+          "kind": "music",
+          "status": "draft",
+          "episode": null,
+          "summary": "انتخاب موسیقی برای پایان شب؛ هر قطعه فقط با مجوز روشن استفاده می‌شود."
+        }
+      ]
+    },
+    {
+      "id": "tue",
+      "name": "سه‌شنبه",
+      "weekday": 2,
+      "slots": [
+        {
+          "id": "tue-e03",
+          "start": "19:30",
+          "minutes": 25,
+          "title": "از نو شروع‌کردن",
+          "kind": "story",
+          "status": "in-production",
+          "episode": 3,
+          "summary": "یک نقطهٔ عطف، لحظه‌ای برای مکث و روایتی دربارهٔ دوباره آغازکردن؛ بدون اینکه برای هر اتفاقی جوابی بتراشیم."
+        }
+      ]
+    },
+    {
+      "id": "wed",
+      "name": "چهارشنبه",
+      "weekday": 3,
+      "slots": [
+        {
+          "id": "wed-e04",
+          "start": "20:00",
+          "minutes": 30,
+          "title": "جایی برای شنیدن",
+          "kind": "talk",
+          "status": "in-production",
+          "episode": 4,
+          "summary": "خودِ شنیدن موضوع گفت‌وگوست: چه فضایی لازم داریم تا آدم‌ها بتوانند کنار هم بنشینند و قصه بگویند؟"
+        }
+      ]
+    },
+    {
+      "id": "thu",
+      "name": "پنجشنبه",
+      "weekday": 4,
+      "slots": [
+        {
+          "id": "thu-book",
+          "start": "21:00",
+          "minutes": 40,
+          "title": "میز کتاب",
+          "kind": "book",
+          "status": "draft",
+          "episode": null,
+          "summary": "خواندن و ورق‌زدن کنار هم؛ متن‌ها فقط پس از بررسی حق نشر خوانده می‌شوند."
+        }
+      ]
+    },
+    {
+      "id": "fri",
+      "name": "جمعه",
+      "weekday": 5,
+      "slots": [
+        {
+          "id": "fri-archive",
+          "start": "17:00",
+          "minutes": 60,
+          "title": "آرشیو هفته",
+          "kind": "archive",
+          "status": "draft",
+          "episode": null,
+          "summary": "مرور قسمت‌های هفته برای کسانی که نرسیدند بشنوند."
+        },
+        {
+          "id": "fri-letters",
+          "start": "20:00",
+          "minutes": 20,
+          "title": "نامه‌های شنوندگان",
+          "kind": "talk",
+          "status": "draft",
+          "episode": null,
+          "summary": "خواندن پیام‌های شنوندگان و گفتن از چیزهایی که شنیدنشان را تغییر داد."
+        }
+      ]
+    }
+  ]
+}

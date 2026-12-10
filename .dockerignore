@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.git
+.gitignore
+.noqte
+uploads
+outputs
+README.md
+npm-debug.log*
+.DS_Store
