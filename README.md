@@ -22,12 +22,32 @@ npm run typecheck  # tsc --noEmit
 ## Run with Docker
 
 ```sh
+docker compose up -d --build
+curl -fsS -o /dev/null http://127.0.0.1:3000/
+docker compose down
+```
+
+Or without Compose:
+
+```sh
 docker build -t radio-raaz:local .
 docker run -d --rm --name radio-raaz -p 127.0.0.1:3000:3000 radio-raaz:local
 curl -fsS -o /dev/null http://127.0.0.1:3000/
 ```
 
 The `curl` command exits successfully when the page is served; retry it if the server is still starting. Stop the container with `docker stop radio-raaz`. If host port 3000 is occupied, change the first port in the mapping and in the check (for example to 3001). The image uses the Next.js standalone server as a non-root user, contains no source or uploads, and is bound to the Docker host only; this recipe does not deploy the site publicly.
+
+### If the dependency install times out
+
+The build downloads npm packages inside the container, so a slow or proxied connection can fail with `ETIMEDOUT` on `registry.npmjs.org`. The install stage retries up to eight times and its npm cache is kept between builds, so simply running the build again resumes from where it stopped instead of starting over.
+
+To use a faster mirror, pass a registry (any npm-compatible mirror works):
+
+```sh
+NPM_REGISTRY=https://registry.npmmirror.com docker compose up -d --build
+```
+
+or, without Compose, `docker build --build-arg NPM_REGISTRY=https://registry.npmmirror.com -t radio-raaz:local .`. If your machine reaches the internet through a proxy or VPN, set the same proxy in Docker Desktop under Settings → Resources → Proxies; a proxy configured only in the host shell is not visible to the build.
 
 ## Layout
 

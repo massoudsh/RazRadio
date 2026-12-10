@@ -1,0 +1,11 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-}
+    image: radio-raaz:local
+    container_name: radio-raaz
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
