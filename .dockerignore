@@ -1,0 +1,15 @@
+# Allow only the files needed to rebuild the static site.
+**
+!Dockerfile
+!.dockerignore
+!index.html
+!site/
+!site/build_preview.py
+!site/styles.css
+!site/preview.js
+!site/assets/
+!site/assets/ofl-vazirmatn.txt
+!site/assets/vazirmatn.woff
+!site/assets/vazirmatn-bold.woff
+!outputs/
+!outputs/radio-raaz-logo.svg
