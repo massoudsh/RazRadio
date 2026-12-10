@@ -53,7 +53,7 @@ or, without Compose, `docker build --build-arg NPM_REGISTRY=https://registry.npm
 
 | Path | Purpose |
 |---|---|
-| `app/layout.tsx` | Root shell: `<html lang="fa" dir="rtl">`, local Vazirmatn font, base metadata |
+| `app/layout.tsx` | Root shell: `<html lang="fa" dir="rtl">`, local Vazirmatn + Estedad fonts, base metadata |
 | `app/(site)/layout.tsx` | Brand header, `<main>`, footer, title template |
 | `app/(site)/page.tsx` | Home page; reads `?kind=story` or `?kind=talk` to filter the archive |
 | `app/(site)/schedule/page.tsx` | Weekly programme timeline; `?day=` picks a day, `?at=HH:MM` freezes the clock |
@@ -62,11 +62,13 @@ or, without Compose, `docker build --build-arg NPM_REGISTRY=https://registry.npm
 | `content/episodes.ts` | Typed episode list and season state |
 | `content/schedule.json` | Weekly programme table: day, start time, length, kind, status |
 | `content/schedule.ts` | Types, labels, and helpers for the schedule |
-| `components/schedule/` | Timeline, live/next state, day tabs, week rhythm |
+| `components/schedule/` | Timeline, tilt cards, live/next state, day tabs, week rhythm |
 | `content/site.ts` | Brand text, navigation, and the cultural complex roadmap items |
 | `lib/format.ts` | Persian number formatting and audio file checks |
 | `public/` | Logo and favicon |
 | `outputs/` | Planning and brand documents (not served) |
+
+Typography is one system: Vazirmatn for body and UI, Estedad for headings and large numerals, with a shared `--step-*` scale used on every page. Programme cards are layered 3D surfaces; the pointer tilt and specular highlight only run on fine pointers and are disabled under `prefers-reduced-motion`.
 
 The archive filter is a URL parameter, so it works without JavaScript and can be shared. On the schedule page, `?day=sat` selects a day and `?at=20:05` freezes "now" for previews and screenshots. The preview player and the live-clock strip are the only client components; the player reads a file chosen on the device and never uploads it.
 

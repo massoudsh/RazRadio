@@ -3,9 +3,11 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { DayTabs, WeekRhythm } from "@/components/schedule/DayTabs";
 import { ScheduleTimeline } from "@/components/schedule/ScheduleTimeline";
 import { faNumber } from "@/lib/format";
-import { dayMinutes, findDay, schedule, weekSlots } from "@/content/schedule";
+import { dayMinutes, findDay, kindLabels, schedule, weekSlots, type SlotKind } from "@/content/schedule";
 
 type SearchParams = Promise<{ day?: string | string[]; at?: string | string[] }>;
+
+const legendKinds: SlotKind[] = ["teaser", "story", "talk", "music", "book", "archive"];
 
 export const metadata: Metadata = {
   title: "برنامه‌ها",
@@ -57,9 +59,12 @@ export default async function SchedulePage({ searchParams }: { searchParams: Sea
         </div>
       </section>
 
-      <section className="wrap section schedule-section" id="schedule" aria-labelledby="week-title">
+      <section className="wrap schedule-section" id="schedule" aria-labelledby="week-title">
         <div className="section-head">
           <div>
+            <p className="eyebrow">
+              <span className="dot" /> جدول هفته
+            </p>
             <h2 id="week-title">{day.name}</h2>
             <p>
               {faNumber(day.slots.length)} برنامه · {faNumber(dayMinutes(day))} دقیقه
@@ -72,10 +77,18 @@ export default async function SchedulePage({ searchParams }: { searchParams: Sea
 
         <DayTabs active={day} />
 
+        <ul className="legend" aria-label="راهنمای رنگ برنامه‌ها">
+          {legendKinds.map((kind) => (
+            <li key={kind}>
+              <span className={`badge kind-${kind}`}>{kindLabels[kind]}</span>
+            </li>
+          ))}
+        </ul>
+
         <div className="schedule-grid">
           <ScheduleTimeline day={day} previewAt={previewAt} />
 
-          <aside className="schedule-side">
+          <aside className="schedule-side" aria-label="یادداشت‌ها">
             <div className="glass side-card">
               <h2>هفته در یک نگاه</h2>
               <WeekRhythm active={day} />

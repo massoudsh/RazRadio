@@ -77,6 +77,7 @@ try {
 
   const first = await (await fetch(`${BASE}/schedule?at=20:05`)).text();
   const hero = extract(first, /<section class="schedule-hero"[\s\S]*?<\/section>/, "Hero");
+  const legend = extract(first, /<ul class="legend"[\s\S]*?<\/ul>/, "Legend");
   const crumbs = extract(first, /<nav class="crumbs"[\s\S]*?<\/nav>/, "Breadcrumbs")
     .replace(/<a href="\/">خانه<\/a>/, "<span>خانه</span>");
 
@@ -156,6 +157,7 @@ ${switchCss}
 ${hero}
 <div class="demo-shell">
   <p class="demo-banner"><span><b>دمو:</b> ساعت هر روز روی چند دقیقه بعد از شروع برنامهٔ اول ثابت شده تا وضعیت «همین حالا» را ببینی.</span><a href="/schedule">صفحهٔ واقعی ↙</a></p>
+  ${legend}
   <div class="demo-week">
   ${tabs}
   <div class="demo-panels">${panelMarkup}</div>
