@@ -138,6 +138,8 @@ function ProgramCard({
         <span>{faNumber(slot.minutes)} دقیقه</span>
         {slot.episode ? (
           <a href="/#episodes">قسمت {faNumber(slot.episode)} ↙</a>
+        ) : slot.href ? (
+          <a href={slot.href}>{slot.specialLabel ?? "قسمت ویژه"} ↙</a>
         ) : (
           <span className="muted">قسمت ویژه</span>
         )}

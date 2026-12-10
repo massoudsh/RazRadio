@@ -57,10 +57,12 @@ or, without Compose, `docker build --build-arg NPM_REGISTRY=https://registry.npm
 | `app/(site)/layout.tsx` | Brand header, `<main>`, footer, title template |
 | `app/(site)/page.tsx` | Home page; reads `?kind=story` or `?kind=talk` to filter the archive |
 | `app/(site)/schedule/page.tsx` | Weekly programme timeline; `?day=` picks a day, `?at=HH:MM` freezes the clock |
+| `app/(site)/journey/page.tsx` | The seventeen stages of Campbell's hero's journey, in three acts |
 | `app/globals.css` | Design tokens and responsive styles |
 | `components/` | `Hero`, `ListenRoom` (client player), `EpisodeArchive`, `EpisodeCover`, `About`, `Future` |
 | `content/episodes.ts` | Typed episode list and season state |
 | `content/schedule.json` | Weekly programme table: day, start time, length, kind, status |
+| `content/journey.json` | The 17 stages, their acts, listener questions, and the source credit |
 | `content/schedule.ts` | Types, labels, and helpers for the schedule |
 | `components/schedule/` | Timeline, tilt cards, live/next state, day tabs, week rhythm |
 | `content/site.ts` | Brand text, navigation, contact channels, and roadmap items |
@@ -77,9 +79,10 @@ The archive filter is a URL parameter, so it works without JavaScript and can be
 ```sh
 npm run build
 npm run demo
+npm run deck
 ```
 
-This writes `outputs/radio-raaz-schedule-demo.html`: one self-contained file with the real hero, breadcrumbs, day tabs, and timelines for all seven days. Fonts and the hero photo are inlined, so it opens offline with no server and no external requests. Each panel's clock is frozen a couple of minutes into that day's first programme so the "live" and "next" states are visible.
+`npm run demo` writes `outputs/radio-raaz-schedule-demo.html`: one self-contained file with the real hero, breadcrumbs, day tabs, and timelines for all seven days. `npm run deck` writes `outputs/hero-journey-deck.html`, a 23-slide deck (title, intro, three act dividers, seventeen stages, closing) with arrow-key navigation, `F` for fullscreen, and a print stylesheet that puts one slide per page. Fonts and the hero photo are inlined, so it opens offline with no server and no external requests. Each panel's clock is frozen a couple of minutes into that day's first programme so the "live" and "next" states are visible.
 
 The schedule content is a proposal for the pilot season, not a confirmed broadcast grid. Times are Tehran time and the note on the page says so.
 
@@ -90,6 +93,8 @@ The schedule content is a proposal for the pilot season, not a confirmed broadca
 - `app/layout.tsx` sets `robots: { index: false }` for the preview. Remove it only with an explicit publishing decision.
 - Episodes are marked `in-production` and have no audio. Add an approved `audioSrc` per episode and wire it to the player in the `22` board task.
 - `content/schedule.json` holds proposed slots. Confirm each time with the editorial owner before publishing, and keep `status` honest: `ready`, `in-production`, or `draft`.
+- `outputs/hero-journey-story.md` is the episode script for the journey programme; it is a production draft, not an approved broadcast script.
+- The journey programme sits on Friday 19:00 as a `draft` slot. Move or retime it in `content/schedule.json` once the schedule is agreed.
 - `public/schedule-hero.jpg` is an AI-generated placeholder for the schedule hero. Replace it with a licensed photo before launch if the brand direction changes.
 - The footer and the "Listen room" copy still say the site is a preview. Update both when the first episode ships.
 

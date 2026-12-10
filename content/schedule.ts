@@ -13,6 +13,10 @@ export interface Slot {
   status: SlotStatus;
   episode: number | null;
   summary: string;
+  /** Internal page for specials that are not part of the episode archive. */
+  href?: string;
+  /** Link text for a special; ignored when the slot has an episode. */
+  specialLabel?: string;
 }
 
 export interface Day {

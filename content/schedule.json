@@ -132,6 +132,18 @@
           "summary": "مرور قسمت‌های هفته برای کسانی که نرسیدند بشنوند."
         },
         {
+          "id": "fri-journey",
+          "start": "19:00",
+          "minutes": 35,
+          "title": "سفر قهرمان؛ هفده ایستگاه",
+          "kind": "story",
+          "status": "draft",
+          "episode": null,
+          "href": "/journey",
+          "summary": "روایتی از نقشهٔ جوزف کمبل: جدایی، تشرف و بازگشت؛ با پرسشی برای شنونده و نگاهی به سفر خودمان.",
+          "specialLabel": "دیدن پرونده"
+        },
+        {
           "id": "fri-letters",
           "start": "20:00",
           "minutes": 20,

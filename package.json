@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "demo": "node scripts/build-demo.mjs"
+    "demo": "node scripts/build-demo.mjs",
+    "deck": "node scripts/build-journey-deck.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
