@@ -56,21 +56,38 @@ or, without Compose, `docker build --build-arg NPM_REGISTRY=https://registry.npm
 | `app/layout.tsx` | Root shell: `<html lang="fa" dir="rtl">`, local Vazirmatn font, base metadata |
 | `app/(site)/layout.tsx` | Brand header, `<main>`, footer, title template |
 | `app/(site)/page.tsx` | Home page; reads `?kind=story` or `?kind=talk` to filter the archive |
+| `app/(site)/schedule/page.tsx` | Weekly programme timeline; `?day=` picks a day, `?at=HH:MM` freezes the clock |
 | `app/globals.css` | Design tokens and responsive styles |
 | `components/` | `Hero`, `ListenRoom` (client player), `EpisodeArchive`, `EpisodeCover`, `About`, `Future` |
 | `content/episodes.ts` | Typed episode list and season state |
+| `content/schedule.json` | Weekly programme table: day, start time, length, kind, status |
+| `content/schedule.ts` | Types, labels, and helpers for the schedule |
+| `components/schedule/` | Timeline, live/next state, day tabs, week rhythm |
 | `content/site.ts` | Brand text, navigation, and the cultural complex roadmap items |
 | `lib/format.ts` | Persian number formatting and audio file checks |
 | `public/` | Logo and favicon |
 | `outputs/` | Planning and brand documents (not served) |
 
-The archive filter is a URL parameter, so it works without JavaScript and can be shared. The preview player is the only client component; it reads a file chosen on the device and never uploads it.
+The archive filter is a URL parameter, so it works without JavaScript and can be shared. On the schedule page, `?day=sat` selects a day and `?at=20:05` freezes "now" for previews and screenshots. The preview player and the live-clock strip are the only client components; the player reads a file chosen on the device and never uploads it.
+
+## Demo
+
+```sh
+npm run build
+npm run demo
+```
+
+This writes `outputs/radio-raaz-schedule-demo.html`: one self-contained file with the real hero, breadcrumbs, day tabs, and timelines for all seven days. Fonts and the hero photo are inlined, so it opens offline with no server and no external requests. Each panel's clock is frozen a couple of minutes into that day's first programme so the "live" and "next" states are visible.
+
+The schedule content is a proposal for the pilot season, not a confirmed broadcast grid. Times are Tehran time and the note on the page says so.
 
 ## Before publishing
 
 - `content/site.ts` still has a placeholder `url`; set the real domain before enabling indexing.
 - `app/layout.tsx` sets `robots: { index: false }` for the preview. Remove it only with an explicit publishing decision.
 - Episodes are marked `in-production` and have no audio. Add an approved `audioSrc` per episode and wire it to the player in the `22` board task.
+- `content/schedule.json` holds proposed slots. Confirm each time with the editorial owner before publishing, and keep `status` honest: `ready`, `in-production`, or `draft`.
+- `public/schedule-hero.jpg` is an AI-generated placeholder for the schedule hero. Replace it with a licensed photo before launch if the brand direction changes.
 - The footer and the "Listen room" copy still say the site is a preview. Update both when the first episode ships.
 
 ## Documents

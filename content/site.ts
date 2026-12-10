@@ -8,9 +8,10 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: "#episodes", label: "قسمت‌ها" },
-  { href: "#about", label: "دربارهٔ راز" },
-  { href: "#future", label: "چشم‌انداز" },
+  { href: "/#episodes", label: "قسمت‌ها" },
+  { href: "/schedule", label: "برنامه‌ها" },
+  { href: "/#about", label: "دربارهٔ راز" },
+  { href: "/#future", label: "چشم‌انداز" },
 ] as const;
 
 export const future = [

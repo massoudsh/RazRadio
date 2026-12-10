@@ -21,8 +21,8 @@ export function Hero() {
             <a className="button primary" href="#listen">
               رفتن به اتاق شنیدن <span aria-hidden="true">◀</span>
             </a>
-            <a className="text-link" href="#episodes">
-              دیدن فصل اول <span aria-hidden="true">↙</span>
+            <a className="text-link" href="/schedule">
+              برنامهٔ هفته <span aria-hidden="true">↙</span>
             </a>
           </div>
         </div>
