@@ -1,30 +1,61 @@
-# سایت رادیو راز
+# Radio Raaz — رادیو راز
 
-این مخزن شامل پیش‌نمایش استاتیک فارسی رادیو راز است. [نسخهٔ مستقل](outputs/radio-raaz-site.html) یک فایل HTML است و فونت، نشان، سبک و تعامل‌ها را همراه دارد. منبع اصلی صفحه `index.html` است؛ `site/styles.css` و `site/preview.js` سبک و تعامل را تعریف می‌کنند.
+A Persian, right-to-left website for Radio Raaz, built with Next.js (App Router) and TypeScript. The layout, brand tokens, and page sections are the same design as the earlier static preview; the content now lives in typed files instead of markup.
+
+## Run locally
+
+Requires Node.js 20.9 or newer.
+
+```sh
+npm install
+npm run dev
+```
+
+The site is served at `http://localhost:3000`. Other scripts:
+
+```sh
+npm run build      # production build
+npm run start      # serve the production build
+npm run typecheck  # tsc --noEmit
+```
 
 ## Run with Docker
 
-From the repository root on a machine with Docker:
-
 ```sh
 docker build -t radio-raaz:local .
-docker run -d --rm --name radio-raaz -p 127.0.0.1:8080:8080 radio-raaz:local
-curl -fsS -o /dev/null http://127.0.0.1:8080/
+docker run -d --rm --name radio-raaz -p 127.0.0.1:3000:3000 radio-raaz:local
+curl -fsS -o /dev/null http://127.0.0.1:3000/
 ```
 
-The `curl` command exits successfully when the page is served; retry it if NGINX is still starting. Stop the container with `docker stop radio-raaz`. If host port 8080 is occupied, change the first port in the mapping and in the `curl` command (for example to 8081). The bind is local to the Docker host; this recipe does not deploy the site publicly.
+The `curl` command exits successfully when the page is served; retry it if the server is still starting. Stop the container with `docker stop radio-raaz`. If host port 3000 is occupied, change the first port in the mapping and in the check (for example to 3001). The image uses the Next.js standalone server as a non-root user, contains no source or uploads, and is bound to the Docker host only; this recipe does not deploy the site publicly.
 
-The build regenerates the standalone HTML from source. The runtime image uses unprivileged NGINX on port 8080, without Python. Only the files needed to build the page enter the build context, and only the generated page is copied into the runtime image. Raw uploads, the transcript, planning docs, and workspace state are excluded.
+## Layout
 
-## بازتولید و بررسی
+| Path | Purpose |
+|---|---|
+| `app/layout.tsx` | Root shell: `<html lang="fa" dir="rtl">`, local Vazirmatn font, base metadata |
+| `app/(site)/layout.tsx` | Brand header, `<main>`, footer, title template |
+| `app/(site)/page.tsx` | Home page; reads `?kind=story` or `?kind=talk` to filter the archive |
+| `app/globals.css` | Design tokens and responsive styles |
+| `components/` | `Hero`, `ListenRoom` (client player), `EpisodeArchive`, `EpisodeCover`, `About`, `Future` |
+| `content/episodes.ts` | Typed episode list and season state |
+| `content/site.ts` | Brand text, navigation, and the cultural complex roadmap items |
+| `lib/format.ts` | Persian number formatting and audio file checks |
+| `public/` | Logo and favicon |
+| `outputs/` | Planning and brand documents (not served) |
 
-```sh
-python -I site/build_preview.py
-node --check site/preview.js
-node site/preview.test.cjs
-```
+The archive filter is a URL parameter, so it works without JavaScript and can be shared. The preview player is the only client component; it reads a file chosen on the device and never uploads it.
 
-پلیر فقط فایل صوتی انتخاب‌شده توسط کاربر را در مرورگر همان دستگاه باز می‌کند. فایل خام، رونویسی، آمارگیری، حساب کاربری و فرم ارسال اطلاعات در پیش‌نمایش وجود ندارند. برای نسخهٔ عمومی، ابتدا صوت و متن مجاز، RSS، راه تماس، دامنه و مقصد استقرار تأیید شوند. فقط فایل‌های لازم برای نسخهٔ عمومی منتشر شوند؛ `uploads/`، `outputs/assets/` و اسناد اجرایی جزو دارایی‌های سایت عمومی نیستند.
+## Before publishing
 
-- [راهنمای برند](outputs/radio-raaz-brand.md)
-- [نقشه‌راه اجرایی](outputs/radio-raaz-roadmap.md)
+- `content/site.ts` still has a placeholder `url`; set the real domain before enabling indexing.
+- `app/layout.tsx` sets `robots: { index: false }` for the preview. Remove it only with an explicit publishing decision.
+- Episodes are marked `in-production` and have no audio. Add an approved `audioSrc` per episode and wire it to the player in the `22` board task.
+- The footer and the "Listen room" copy still say the site is a preview. Update both when the first episode ships.
+
+## Documents
+
+- [Brand guide](outputs/radio-raaz-brand.md)
+- [Launch roadmap](outputs/radio-raaz-roadmap.md)
+- [Production playbook](outputs/radio-raaz-playbook.md)
+- [Starter kit](outputs/radio-raaz-starter.md)

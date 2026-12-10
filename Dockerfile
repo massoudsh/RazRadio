@@ -1,11 +1,28 @@
-FROM python:3.13-alpine AS build
-WORKDIR /app
-COPY index.html ./
-COPY site/build_preview.py site/styles.css site/preview.js ./site/
-COPY site/assets/ofl-vazirmatn.txt site/assets/vazirmatn.woff site/assets/vazirmatn-bold.woff ./site/assets/
-COPY outputs/radio-raaz-logo.svg ./outputs/
-RUN python -I site/build_preview.py
+# syntax=docker/dockerfile:1
 
-FROM nginxinc/nginx-unprivileged:stable-alpine
-COPY --from=build /app/outputs/radio-raaz-site.html /usr/share/nginx/html/index.html
-EXPOSE 8080
+FROM node:24-alpine AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+FROM node:24-alpine AS build
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+RUN npm run build
+
+FROM node:24-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0
+RUN addgroup --system --gid 1001 nodejs \
+ && adduser --system --uid 1001 nextjs
+COPY --from=build --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=build --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=build --chown=nextjs:nodejs /app/public ./public
+USER nextjs
+EXPOSE 3000
+CMD ["node", "server.js"]
