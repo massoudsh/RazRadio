@@ -140,7 +140,7 @@ The schedule content is a proposal for the pilot season, not a confirmed broadca
 - The journey programme sits on Friday 19:00 as a `draft` slot. Move or retime it in `content/schedule.json` once the schedule is agreed.
 - The twelve programmes on `/programmes` are read off the handwritten planning sheet. Their titles are proposals and the hours are only what the sheet seemed to say. Four readings are uncertain and need the sheet's author to confirm them: سلطنت‌نامه and پل are marked `low` in `content/programmes.json`, while پایش محلی and معاملهٔ خوب are `medium`.
 - The English names in `content/programmes.json` are internal labels for filenames and IDs, not approved public translations.
-- `public/schedule-hero.jpg` is an AI-generated placeholder for the schedule hero. Replace it with a licensed photo before launch if the brand direction changes.
+- `public/schedule-hero.jpg` is no longer used: the schedule page opens straight into the week table. The file is kept in case the band comes back; delete it if it does not.
 - The footer and the "Listen room" copy still say the site is a preview. Update both when the first episode ships.
 
 ## Documents

@@ -9,11 +9,6 @@ const PORT = Number(process.env.DEMO_PORT ?? 3987);
 const BASE = `http://127.0.0.1:${PORT}`;
 const OUT = resolve(process.argv[2] ?? "outputs/radio-raaz-schedule-demo.html");
 const ROOT = resolve(import.meta.dirname, "..");
-// Prefer the small demo copy; fall back to the site image so a fresh clone still builds.
-const PHOTO = [
-  resolve(ROOT, "outputs/assets/schedule-hero-demo.jpg"),
-  resolve(ROOT, "public/schedule-hero.jpg"),
-].find((candidate) => existsSync(candidate));
 
 const { days } = JSON.parse(await readFile(resolve(ROOT, "content/schedule.json"), "utf8"));
 
@@ -76,12 +71,9 @@ try {
   }
 
   const first = await (await fetch(`${BASE}/schedule?at=20:05`)).text();
-  const hero = extract(first, /<section class="schedule-hero"[\s\S]*?<\/section>/, "Hero");
   const legend = extract(first, /<ul class="legend"[\s\S]*?<\/ul>/, "Legend");
   const crumbs = extract(first, /<nav class="crumbs"[\s\S]*?<\/nav>/, "Breadcrumbs")
     .replace(/<a href="\/">خانه<\/a>/, "<span>خانه</span>");
-
-  const photo = `data:image/jpeg;base64,${(await readFile(PHOTO)).toString("base64")}`;
 
   const cssHrefs = [...first.matchAll(/<link[^>]+href="(\/_next\/static\/[^"]+\.css)"/g)].map((m) => m[1]);
   let css = "";
@@ -100,9 +92,6 @@ try {
     );
     css += inlined.reduce((out, item) => out.replace(item.from, item.to), text);
   }
-  // The hero photo is a public file; inline it so the demo works offline.
-  css = css.replaceAll("url('/schedule-hero.jpg')", `url('${photo}')`);
-
   const tabs = panels
     .map(
       ({ day }, index) =>
@@ -154,7 +143,6 @@ ${switchCss}
 </head>
 <body>
 <div class="wrap">${crumbs}</div>
-${hero}
 <div class="demo-shell">
   <p class="demo-banner"><span><b>دمو:</b> ساعت هر روز روی چند دقیقه بعد از شروع برنامهٔ اول ثابت شده تا وضعیت «همین حالا» را ببینی.</span><a href="/schedule">صفحهٔ واقعی ↙</a></p>
   ${legend}
