@@ -55,6 +55,7 @@ export function EpisodeArchive({
                 قسمت {faNumber(episode.number)} · {episode.format}
               </p>
               <h3>{episode.title}</h3>
+              {episode.book && <p className="book-line">کتاب: «{episode.book}»</p>}
               <details>
                 <summary>دربارهٔ این قسمت</summary>
                 <p>{episode.summary}</p>

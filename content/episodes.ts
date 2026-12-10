@@ -13,6 +13,8 @@ export interface Episode {
   cover: EpisodeCover;
   art: EpisodeArt;
   status: "in-production" | "released";
+  /** Book discussed in a talk episode, shown under the title. */
+  book?: string;
   /** Relative path to the approved audio file once episode 22 ships. */
   audioSrc?: string;
   duration?: string;
@@ -42,10 +44,11 @@ export const episodes: Episode[] = [
     format: "گفت‌وگو / کتاب",
     title: "کتابی که چراغی روشن کرد",
     summary:
-      "گفت‌وگو دربارهٔ کتابی که زاویهٔ دید یک خواننده را تغییر داد؛ از خودِ تجربهٔ خواندن می‌گوییم.",
+      "گفت‌وگو دربارهٔ «ملاقات با راما»؛ کتابی که زاویهٔ دید یک خواننده را تغییر داد و از خودِ تجربهٔ خواندن می‌گوییم.",
     cover: "lime",
     art: "book",
     status: "in-production",
+    book: "ملاقات با راما",
   },
   {
     number: 3,
