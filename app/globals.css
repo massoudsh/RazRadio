@@ -50,6 +50,57 @@ time,.nowbar-clock,.nowbar-time,.tl-end,.hero-stats dd,.rhythm-count,.daybar sma
 ::selection{background:rgba(213,250,104,.28);color:var(--text)}
 
 /* ==========================================================================
+   Connect — "our hand in everyone's hand"
+   Continues the About band so the call to action closes that section.
+   ========================================================================== */
+.connect{background:#25203a;border-block-end:1px solid var(--line);padding-block:clamp(2.6rem,5.5vw,4.4rem) clamp(3rem,6vw,4.6rem)}
+.connect-head{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(1.2rem,4vw,3rem)}
+.connect h2{font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.24;letter-spacing:-.045em;margin:.35rem 0 1rem}
+.connect-lead{max-width:33rem;color:var(--muted);font-size:var(--step-1);line-height:2.05;margin:0 0 1.5rem}
+.connect-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.15rem}
+.connect-actions .text-link{font-size:var(--step--1)}
+.connect-note{margin:.85rem 0 0;font-size:.72rem;color:#8d84a3}
+
+.connect-art{max-width:20rem;width:100%;margin-inline:auto;filter:drop-shadow(0 24px 45px rgba(120,90,200,.28))}
+.connect-art svg{display:block;width:100%;height:auto}
+.connect-art svg > g{transform-origin:160px 160px;animation:drift 26s linear infinite}
+.connect-art circle[r="10"],.connect-art circle[r="20"],.connect-art circle[r="34"]{transform-origin:160px 160px;animation:breathe 5.5s ease-in-out infinite}
+@keyframes drift{to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
+
+.channel-grid{list-style:none;margin:clamp(1.8rem,4vw,2.8rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+.channel{display:flex;flex-direction:column;height:100%;padding:1.05rem 1.05rem 1.1rem;color:inherit;
+  transition:transform .3s cubic-bezier(.2,.7,.25,1),box-shadow .3s ease,border-color .3s ease}
+a.channel:hover{transform:translateY(-4px);border-color:rgba(213,250,104,.4);
+  box-shadow:0 6px 10px rgba(8,5,20,.3),0 34px 60px -34px rgba(6,4,18,.95),
+             inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.3)}
+a.channel:hover .channel-action{color:var(--accent)}
+.channel-icon{display:grid;place-items:center;width:2.35rem;height:2.35rem;border-radius:.7rem;
+  color:var(--accent);background:rgba(213,250,104,.1);border:1px solid rgba(213,250,104,.24);
+  margin-bottom:.7rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.channel h3{margin:0 0 .3rem;font-size:var(--step-1);line-height:1.5}
+.channel p{margin:0 0 .9rem;color:var(--muted);font-size:var(--step--1);line-height:1.95}
+.channel-action{margin-top:auto;font-size:var(--step--1);font-weight:700;color:var(--lav)}
+.channel.is-soon{opacity:.72}
+.channel.is-soon .channel-action{color:#8d84a3;font-weight:500}
+.channel.is-soon .channel-icon{color:#9d92b8;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+
+@media(max-width:980px){
+  .connect-head{grid-template-columns:minmax(0,1fr)}
+  .connect-art{order:-1;max-width:14rem;margin-bottom:.5rem}
+  .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .channel-grid{grid-template-columns:minmax(0,1fr)}
+  .connect h2{font-size:clamp(1.95rem,8.5vw,2.6rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  .connect-art svg > g,.connect-art circle[r="10"],.connect-art circle[r="20"],.connect-art circle[r="34"]{animation:none}
+  .channel{transition:none}
+  a.channel:hover{transform:none}
+}
+
+/* ==========================================================================
    Schedule — layered 3D surfaces
    Depth comes from four stacked cues: an ambient floor shadow, a rim light on
    the top edge, a specular sheen, and a small tilt that follows the pointer.

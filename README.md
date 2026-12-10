@@ -63,7 +63,7 @@ or, without Compose, `docker build --build-arg NPM_REGISTRY=https://registry.npm
 | `content/schedule.json` | Weekly programme table: day, start time, length, kind, status |
 | `content/schedule.ts` | Types, labels, and helpers for the schedule |
 | `components/schedule/` | Timeline, tilt cards, live/next state, day tabs, week rhythm |
-| `content/site.ts` | Brand text, navigation, and the cultural complex roadmap items |
+| `content/site.ts` | Brand text, navigation, contact channels, and roadmap items |
 | `lib/format.ts` | Persian number formatting and audio file checks |
 | `public/` | Logo and favicon |
 | `outputs/` | Planning and brand documents (not served) |
@@ -86,6 +86,7 @@ The schedule content is a proposal for the pilot season, not a confirmed broadca
 ## Before publishing
 
 - `content/site.ts` still has a placeholder `url`; set the real domain before enabling indexing.
+- The contact address in `content/site.ts` uses the reserved `.example` domain on purpose, so nothing is delivered. Replace `contact.email` with the real inbox, then set `href` on the social channel once its handle exists.
 - `app/layout.tsx` sets `robots: { index: false }` for the preview. Remove it only with an explicit publishing decision.
 - Episodes are marked `in-production` and have no audio. Add an approved `audioSrc` per episode and wire it to the player in the `22` board task.
 - `content/schedule.json` holds proposed slots. Confirm each time with the editorial owner before publishing, and keep `status` honest: `ready`, `in-production`, or `draft`.

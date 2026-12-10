@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { ListenRoom } from "@/components/ListenRoom";
 import { EpisodeArchive, type Filter } from "@/components/EpisodeArchive";
 import { About } from "@/components/About";
+import { Connect } from "@/components/Connect";
 import { Future } from "@/components/Future";
 import { episodes, type EpisodeKind } from "@/content/episodes";
 import { site } from "@/content/site";
@@ -35,6 +36,7 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
       <ListenRoom />
       <EpisodeArchive episodes={visible} active={active} />
       <About />
+      <Connect />
       <Future />
     </>
   );
