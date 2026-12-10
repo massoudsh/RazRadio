@@ -14,3 +14,6 @@ next-env.d.ts
 # unpublished source material and generated workspace artifacts
 /uploads/
 /outputs/assets/
+
+# contact submissions (never commit real messages)
+/data/

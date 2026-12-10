@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "demo": "node scripts/build-demo.mjs",
-    "deck": "node scripts/build-journey-deck.mjs"
+    "deck": "node scripts/build-journey-deck.mjs",
+    "inbox": "node scripts/inbox.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

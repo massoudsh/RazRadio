@@ -1,4 +1,8 @@
+"use client";
+
+import { useCallback, useState } from "react";
 import { channels, contact, type Channel } from "@/content/site";
+import { ContactForm } from "./ContactForm";
 
 function ChannelIcon({ name }: { name: Channel["icon"] }) {
   const common = {
@@ -90,6 +94,9 @@ function TogetherArt() {
 }
 
 export function Connect() {
+  const [active, setActive] = useState<Channel | null>(null);
+  const close = useCallback(() => setActive(null), []);
+
   return (
     <section className="connect section" id="connect" aria-labelledby="connect-title">
       <div className="wrap">
@@ -108,9 +115,13 @@ export function Connect() {
               و جایی تازه برای شنیدن.
             </p>
             <div className="connect-actions">
-              <a className="button primary" href={`mailto:${contact.email}`}>
+              <button
+                type="button"
+                className="button primary"
+                onClick={() => setActive(channels.find((c) => c.id === "hello") ?? null)}
+              >
                 نوشتن برای رادیو راز <span aria-hidden="true">↙</span>
-              </a>
+              </button>
               <a className="text-link" href="/schedule">
                 اول برنامه‌ها را ببین <span aria-hidden="true">↙</span>
               </a>
@@ -122,6 +133,7 @@ export function Connect() {
 
         <ul className="channel-grid">
           {channels.map((channel) => {
+            const soon = Boolean(channel.soon);
             const body = (
               <>
                 <span className="channel-icon">
@@ -131,27 +143,33 @@ export function Connect() {
                 <p>{channel.description}</p>
                 <span className="channel-action">
                   {channel.action}
-                  {channel.href ? <span aria-hidden="true"> ↙</span> : null}
+                  {soon ? null : <span aria-hidden="true"> ↙</span>}
                 </span>
               </>
             );
 
             return (
               <li key={channel.id}>
-                {channel.href ? (
-                  <a className="channel glass" href={channel.href}>
-                    {body}
-                  </a>
-                ) : (
+                {soon ? (
                   <div className="channel glass is-soon" aria-disabled="true">
                     {body}
                   </div>
+                ) : (
+                  <button
+                    type="button"
+                    className="channel glass"
+                    onClick={() => setActive(channel)}
+                  >
+                    {body}
+                  </button>
                 )}
               </li>
             );
           })}
         </ul>
       </div>
+
+      {active && <ContactForm channel={active} open={Boolean(active)} onClose={close} />}
     </section>
   );
 }

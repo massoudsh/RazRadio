@@ -394,3 +394,66 @@ a.channel:hover .channel-action{color:var(--accent)}
   .act-head{grid-template-columns:auto minmax(0,1fr)}
   .act-range{grid-column:2;justify-self:start}
 }
+
+/* ==========================================================================
+   Contact dialog — native <dialog> with the shared surface tokens
+   ========================================================================== */
+.contact-dialog{
+  width:min(100% - 2rem,34rem);max-height:min(92dvh,46rem);padding:0;border:0;border-radius:1.2rem;
+  background:transparent;color:var(--text);overflow:visible}
+.contact-dialog::backdrop{background:rgba(10,8,20,.72);backdrop-filter:blur(6px)}
+.contact-dialog[open]{animation:dialog-in .28s cubic-bezier(.2,.7,.25,1)}
+@keyframes dialog-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.contact-dialog-inner{
+  position:relative;max-height:min(92dvh,46rem);overflow-y:auto;overscroll-behavior:contain;
+  padding:1.4rem 1.4rem 1.5rem;border-radius:1.2rem;
+  background:linear-gradient(165deg,rgba(46,38,74,.98),rgba(26,21,44,.99));
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 4px 10px rgba(8,5,20,.4),0 40px 90px -40px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.18)}
+.dialog-close{
+  position:absolute;inset-block-start:.7rem;inset-inline-end:.7rem;width:2.1rem;height:2.1rem;
+  display:grid;place-items:center;border-radius:.55rem;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);color:var(--text);font-size:1.2rem;line-height:1;cursor:pointer}
+.dialog-close:hover{background:rgba(255,255,255,.13)}
+.contact-dialog h2{margin:.1rem 0 .4rem;font-size:var(--step-2);letter-spacing:-.02em;padding-inline-end:2rem}
+.form-lead{margin:0 0 1.1rem;color:var(--muted);font-size:var(--step--1);line-height:1.95}
+
+.contact-dialog form{display:grid;gap:.9rem}
+.field{display:grid;gap:.3rem}
+.field label{font-size:var(--step--1);font-weight:700;color:var(--text)}
+.field input,.field textarea{
+  width:100%;padding:.62rem .8rem;border-radius:.6rem;font:inherit;font-size:var(--step-0);
+  background:rgba(12,9,24,.55);border:1px solid rgba(255,255,255,.16);color:var(--text);
+  transition:border-color .2s ease,box-shadow .2s ease}
+.field textarea{resize:vertical;min-height:7rem;line-height:1.9}
+.field input::placeholder,.field textarea::placeholder{color:#7d7395}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:rgba(191,165,255,.75);box-shadow:0 0 0 3px rgba(191,165,255,.16)}
+.field input[aria-invalid="true"],.field textarea[aria-invalid="true"]{
+  border-color:rgba(255,120,120,.7);box-shadow:0 0 0 3px rgba(255,120,120,.12)}
+.field-hint{margin:0;font-size:.72rem;color:#8d84a3;line-height:1.8}
+.field-count{margin:0;font-size:.72rem;color:#8d84a3;text-align:end;font-variant-numeric:tabular-nums}
+.field-error{margin:0;font-size:.75rem;color:#ff9b9b;line-height:1.8}
+.form-alert{
+  margin:0;padding:.55rem .8rem;border-radius:.55rem;font-size:.8rem;
+  color:#ffd7d7;background:rgba(255,110,110,.12);border:1px solid rgba(255,110,110,.3)}
+.form-actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.2rem}
+.form-actions .button{min-width:8rem}
+.form-actions .text-link{font-size:var(--step--1);background:none;border:0;cursor:pointer;color:var(--muted);padding:.4rem}
+.form-actions .text-link:hover{color:var(--accent)}
+.button[disabled]{opacity:.6;cursor:progress}
+
+.form-done{display:grid;justify-items:center;text-align:center;gap:.6rem;padding:1.4rem .4rem .6rem}
+.form-done h2{padding:0;margin:0}
+.form-done p{margin:0 0 .6rem;color:var(--muted);font-size:var(--step--1);line-height:1.95;max-width:24rem}
+.done-mark{
+  display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;font-size:1.3rem;font-weight:700;
+  color:#1a2410;background:linear-gradient(180deg,#e2ff8f,#c9f15a);
+  box-shadow:0 8px 24px -10px rgba(213,250,104,.9),inset 0 1px 0 rgba(255,255,255,.7)}
+
+button.channel{font:inherit;text-align:start;cursor:pointer;width:100%}
+button.channel:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){
+  .contact-dialog[open]{animation:none}
+}

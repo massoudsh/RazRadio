@@ -30,8 +30,8 @@ export interface Channel {
   description: string;
   /** Call to action shown on the card. */
   action: string;
-  /** Omit until the real handle exists; the card then reads as "coming soon". */
-  href?: string;
+  /** When true the card is inert and reads as "coming soon". */
+  soon?: boolean;
   icon: "mail" | "voice" | "hand" | "social";
 }
 
@@ -41,7 +41,6 @@ export const channels: Channel[] = [
     title: "سلام و بازخورد",
     description: "دربارهٔ قسمت‌ها، سایت یا هر چیزی که شنیدنش را تغییر داد بنویس.",
     action: "نوشتن برای ما",
-    href: `mailto:${contact.email}`,
     icon: "mail",
   },
   {
@@ -50,7 +49,6 @@ export const channels: Channel[] = [
     description:
       "اگر تجربه‌ای داری که فکر می‌کنی باید شنیده شود، اول با ما حرف بزن؛ دربارهٔ ضبط و انتشار با هم تصمیم می‌گیریم.",
     action: "شروع گفت‌وگو",
-    href: `mailto:${contact.email}?subject=${encodeURIComponent("قصهٔ من برای رادیو راز")}`,
     icon: "voice",
   },
   {
@@ -59,7 +57,6 @@ export const channels: Channel[] = [
     description:
       "نویسنده، صداگذار، طراح، پژوهشگر یا کسی که می‌خواهد بخشی از این مسیر باشد.",
     action: "معرفی خودت",
-    href: `mailto:${contact.email}?subject=${encodeURIComponent("همکاری با رادیو راز")}`,
     icon: "hand",
   },
   {
@@ -67,6 +64,7 @@ export const channels: Channel[] = [
     title: "شبکه‌های اجتماعی",
     description: "اینستاگرام و تلگرام رادیو راز، برای خبرهای کوتاه و پشت‌صحنه.",
     action: "به‌زودی",
+    soon: true,
     icon: "social",
   },
 ];

@@ -58,6 +58,12 @@ or, without Compose, `docker build --build-arg NPM_REGISTRY=https://registry.npm
 | `app/(site)/page.tsx` | Home page; reads `?kind=story` or `?kind=talk` to filter the archive |
 | `app/(site)/schedule/page.tsx` | Weekly programme timeline; `?day=` picks a day, `?at=HH:MM` freezes the clock |
 | `app/(site)/journey/page.tsx` | The seventeen stages of Campbell's hero's journey, in three acts |
+| `app/api/contact/route.ts` | `POST /api/contact` — validates and stores a message |
+| `app/api/schedule/route.ts` | `GET /api/schedule[?day=fri]` — the weekly programme |
+| `app/api/episodes/route.ts` | `GET /api/episodes[?kind=story|talk]` — the season |
+| `components/ContactForm.tsx` | The contact dialog: native `<dialog>`, inline validation, submit states |
+| `lib/submissions.ts` | JSON-lines storage and the in-memory rate limiter |
+| `lib/validate-contact.ts` | Server-side validation and normalisation |
 | `app/globals.css` | Design tokens and responsive styles |
 | `components/` | `Hero`, `ListenRoom` (client player), `EpisodeArchive`, `EpisodeCover`, `About`, `Future` |
 | `content/episodes.ts` | Typed episode list and season state |
@@ -74,6 +80,36 @@ Typography is one system: Vazirmatn for body and UI, Estedad for headings and la
 
 The archive filter is a URL parameter, so it works without JavaScript and can be shared. On the schedule page, `?day=sat` selects a day and `?at=20:05` freezes "now" for previews and screenshots. The preview player and the live-clock strip are the only client components; the player reads a file chosen on the device and never uploads it.
 
+## API
+
+| Endpoint | Method | Notes |
+|---|---|---|
+| `/api/contact` | POST | JSON body `{channel, name, email, message}`. `201` on success, `422` with per-field errors, `415` for the wrong content type, `413` when the body exceeds 16 KB, `429` when rate limited. |
+| `/api/schedule` | GET | The whole week, or one day with `?day=fri`. Unknown day returns `404`. |
+| `/api/episodes` | GET | All episodes, or `?kind=story` / `?kind=talk`. Unknown kind returns `400`. |
+
+```sh
+curl -X POST http://localhost:3000/api/contact \
+  -H 'Content-Type: application/json' \
+  -d '{"channel":"hello","name":"نام","email":"you@example.com","message":"یک پیام آزمایشی."}'
+
+curl http://localhost:3000/api/schedule?day=fri
+curl http://localhost:3000/api/episodes?kind=talk
+```
+
+Submissions are appended to `data/submissions.jsonl`, which is git-ignored. Read them with:
+
+```sh
+npm run inbox          # newest first, Tehran time
+npm run inbox -- --json
+```
+
+Set `SUBMISSIONS_DIR` to store them elsewhere. In Docker, `docker-compose.yml` mounts `./data` so messages survive a rebuild.
+
+**Rate limiting** is in-memory: 20 attempts per client per 10 minutes, and at most 5 saved messages in the same window. Invalid submissions count only toward the attempt limit, so mistyping an email a few times does not lock anyone out. It resets on restart and is per instance — put a shared limiter in front before running more than one replica.
+
+**The endpoint stores messages; it does not send email.** No mail service is configured, so nothing is forwarded anywhere. Wire an email provider or a notification into `saveSubmission` when you have credentials.
+
 ## Demo
 
 ```sh
@@ -89,6 +125,7 @@ The schedule content is a proposal for the pilot season, not a confirmed broadca
 ## Before publishing
 
 - `content/site.ts` still has a placeholder `url`; set the real domain before enabling indexing.
+- Contact messages are written to disk on the server running the app. There is no email delivery yet; see the API section.
 - The contact address in `content/site.ts` uses the reserved `.example` domain on purpose, so nothing is delivered. Replace `contact.email` with the real inbox, then set `href` on the social channel once its handle exists.
 - `app/layout.tsx` sets `robots: { index: false }` for the preview. Remove it only with an explicit publishing decision.
 - Episodes are marked `in-production` and have no audio. Add an approved `audioSrc` per episode and wire it to the player in the `22` board task.

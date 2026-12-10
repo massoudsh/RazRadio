@@ -9,3 +9,5 @@ outputs
 README.md
 npm-debug.log*
 .DS_Store
+# contact submissions are runtime data, never baked into the image
+data

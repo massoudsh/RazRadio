@@ -8,4 +8,9 @@ services:
     container_name: radio-raaz
     ports:
       - "127.0.0.1:3000:3000"
+    # Contact submissions live here; without a volume they vanish on rebuild.
+    volumes:
+      - ./data:/app/data
+    environment:
+      SUBMISSIONS_DIR: /app/data
     restart: unless-stopped
