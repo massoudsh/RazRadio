@@ -1,0 +1,155 @@
+{
+  "title": "برنامه‌ها",
+  "subtitle": "دوازده ایده از برگهٔ برنامه‌ریزی",
+  "note": "این فهرست از برگهٔ دست‌نویس برنامه‌ریزی استخراج شده است. عنوان‌ها پیشنهادی‌اند و ساعت‌ها هنوز قطعی نیستند.",
+  "source": {
+    "sheet": "۱۴۰۵/۹/۱۹",
+    "extraction": "outputs/radio-raaz-sheet-extraction.md"
+  },
+  "programmes": [
+    {
+      "number": 1,
+      "id": "drama-room",
+      "title": "اتاق درام",
+      "english": "The Drama Room",
+      "origin": "Drama",
+      "kind": "story",
+      "minutes": 30,
+      "pitch": "یک قصه، تنها با صدا، در سی دقیقه؛ بدون راوی‌ای که پایان را توضیح بدهد.",
+      "slot": "۱۲–۱۴",
+      "confidence": "high"
+    },
+    {
+      "number": 2,
+      "id": "idea-workshop",
+      "title": "کارگاه ایده",
+      "english": "The Idea Workshop",
+      "origin": "innovation",
+      "kind": "talk",
+      "minutes": 30,
+      "pitch": "یک نفر با یک ایدهٔ نیم‌بند می‌آید و آن را روی آنتن باز می‌کنیم.",
+      "slot": null,
+      "confidence": "high"
+    },
+    {
+      "number": 3,
+      "id": "editors-desk",
+      "title": "پشت میز سردبیر",
+      "english": "Behind the Editor's Desk",
+      "origin": "سردبیری",
+      "kind": "talk",
+      "minutes": 30,
+      "pitch": "چرا یک قصه این‌طور گفته شد، و چه چیزی از آن حذف شد.",
+      "slot": "۴:۳۰–۵:۰۰",
+      "confidence": "high"
+    },
+    {
+      "number": 4,
+      "id": "small-happiness",
+      "title": "سعادت کوچک",
+      "english": "Small Happiness",
+      "origin": "سعادت",
+      "kind": "story",
+      "minutes": 20,
+      "pitch": "شادی‌های کوچکی که آدم‌ها کمتر بلند می‌گویند.",
+      "slot": "۴:۳۰–۵:۰۰",
+      "confidence": "high"
+    },
+    {
+      "number": 5,
+      "id": "book-of-kingdoms",
+      "title": "سلطنت‌نامه",
+      "english": "Book of Kingdoms",
+      "origin": "سلطنت البرانه",
+      "kind": "book",
+      "minutes": 30,
+      "pitch": "قدرت چگونه به دست آمد، از دست رفت و به یاد ماند.",
+      "slot": "۴:۳۰–۵:۰۰",
+      "confidence": "low"
+    },
+    {
+      "number": 6,
+      "id": "good-deal",
+      "title": "معاملهٔ خوب",
+      "english": "A Good Deal",
+      "origin": "معامل",
+      "kind": "talk",
+      "minutes": 30,
+      "pitch": "معامله‌هایی که با خودمان می‌کنیم، و بهایی که دارند.",
+      "slot": null,
+      "confidence": "medium"
+    },
+    {
+      "number": 7,
+      "id": "firsts",
+      "title": "اولین‌ها",
+      "english": "Firsts",
+      "origin": "اولین‌ها",
+      "kind": "story",
+      "minutes": 20,
+      "pitch": "اولین باری که کسی کاری را کرد که زندگی‌اش را عوض کرد.",
+      "slot": null,
+      "confidence": "high"
+    },
+    {
+      "number": 8,
+      "id": "the-word",
+      "title": "کلمه",
+      "english": "The Word",
+      "origin": "ادبیات",
+      "kind": "book",
+      "minutes": 30,
+      "pitch": "یک متن، خوانده و نزدیک، و بعد درباره‌اش بحث می‌کنیم.",
+      "slot": null,
+      "confidence": "high"
+    },
+    {
+      "number": 9,
+      "id": "bazaar",
+      "title": "بازار",
+      "english": "The Bazaar",
+      "origin": "تاجری",
+      "kind": "talk",
+      "minutes": 30,
+      "pitch": "آدم‌های پشت کالاها: سازنده‌ها، فروشنده‌ها و آنچه با خود حمل می‌کنند.",
+      "slot": null,
+      "confidence": "medium"
+    },
+    {
+      "number": 10,
+      "id": "bridge",
+      "title": "پل",
+      "english": "The Bridge",
+      "origin": "بریج فلز مل بان",
+      "kind": "talk",
+      "minutes": 30,
+      "pitch": "دو نفر که اختلاف دارند، یک گفت‌وگو، بدون داور.",
+      "slot": null,
+      "confidence": "low"
+    },
+    {
+      "number": 11,
+      "id": "local-watch",
+      "title": "پایش محلی",
+      "english": "Local Watch",
+      "origin": "غایش محلی",
+      "kind": "talk",
+      "minutes": 20,
+      "pitch": "آنچه در یک خیابان می‌گذرد، از زبان آدم‌های همان خیابان.",
+      "slot": null,
+      "confidence": "medium"
+    },
+    {
+      "number": 12,
+      "id": "music-night",
+      "title": "شب موسیقی",
+      "english": "Music Night",
+      "origin": "موزیک",
+      "kind": "music",
+      "minutes": 30,
+      "pitch": "یک ساعت موسیقی برای پایان روز؛ هر قطعه با مجوز روشن.",
+      "slot": "۱–۳",
+      "confidence": "high"
+    }
+  ]
+}

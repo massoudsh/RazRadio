@@ -58,9 +58,11 @@ or, without Compose, `docker build --build-arg NPM_REGISTRY=https://registry.npm
 | `app/(site)/page.tsx` | Home page; reads `?kind=story` or `?kind=talk` to filter the archive |
 | `app/(site)/schedule/page.tsx` | Weekly programme timeline; `?day=` picks a day, `?at=HH:MM` freezes the clock |
 | `app/(site)/journey/page.tsx` | The seventeen stages of Campbell's hero's journey, in three acts |
+| `app/(site)/programmes/page.tsx` | The twelve programme ideas from the planning sheet, split into scheduled and unscheduled |
 | `app/api/contact/route.ts` | `POST /api/contact` — validates and stores a message |
 | `app/api/schedule/route.ts` | `GET /api/schedule[?day=fri]` — the weekly programme |
 | `app/api/episodes/route.ts` | `GET /api/episodes[?kind=story|talk]` — the season |
+| `app/api/programmes/route.ts` | `GET /api/programmes[?scheduled=true|false]` — the twelve ideas |
 | `components/ContactForm.tsx` | The contact dialog: native `<dialog>`, inline validation, submit states |
 | `lib/submissions.ts` | JSON-lines storage and the in-memory rate limiter |
 | `lib/validate-contact.ts` | Server-side validation and normalisation |
@@ -70,6 +72,8 @@ or, without Compose, `docker build --build-arg NPM_REGISTRY=https://registry.npm
 | `content/schedule.json` | Weekly programme table: day, start time, length, kind, status |
 | `content/journey.json` | The 17 stages, their acts, listener questions, and the source credit |
 | `content/schedule.ts` | Types, labels, and helpers for the schedule |
+| `content/programmes.json` | The twelve programmes read off the planning sheet, with reading confidence |
+| `content/programmes.ts` | Types and helpers for the programme list |
 | `components/schedule/` | Timeline, tilt cards, live/next state, day tabs, week rhythm |
 | `content/site.ts` | Brand text, navigation, contact channels, and roadmap items |
 | `lib/format.ts` | Persian number formatting and audio file checks |
@@ -87,6 +91,7 @@ The archive filter is a URL parameter, so it works without JavaScript and can be
 | `/api/contact` | POST | JSON body `{channel, name, email, message}`. `201` on success, `422` with per-field errors, `415` for the wrong content type, `413` when the body exceeds 16 KB, `429` when rate limited. |
 | `/api/schedule` | GET | The whole week, or one day with `?day=fri`. Unknown day returns `404`. |
 | `/api/episodes` | GET | All episodes, or `?kind=story` / `?kind=talk`. Unknown kind returns `400`. |
+| `/api/programmes` | GET | All twelve programmes, or `?scheduled=true` / `?scheduled=false`. Any other value returns `400`. |
 
 ```sh
 curl -X POST http://localhost:3000/api/contact \
@@ -95,6 +100,7 @@ curl -X POST http://localhost:3000/api/contact \
 
 curl http://localhost:3000/api/schedule?day=fri
 curl http://localhost:3000/api/episodes?kind=talk
+curl http://localhost:3000/api/programmes?scheduled=true
 ```
 
 Submissions are appended to `data/submissions.jsonl`, which is git-ignored. Read them with:
@@ -132,6 +138,8 @@ The schedule content is a proposal for the pilot season, not a confirmed broadca
 - `content/schedule.json` holds proposed slots. Confirm each time with the editorial owner before publishing, and keep `status` honest: `ready`, `in-production`, or `draft`.
 - `outputs/hero-journey-story.md` is the episode script for the journey programme; it is a production draft, not an approved broadcast script.
 - The journey programme sits on Friday 19:00 as a `draft` slot. Move or retime it in `content/schedule.json` once the schedule is agreed.
+- The twelve programmes on `/programmes` are read off the handwritten planning sheet. Their titles are proposals and the hours are only what the sheet seemed to say. Four readings are uncertain and need the sheet's author to confirm them: سلطنت‌نامه and پل are marked `low` in `content/programmes.json`, while پایش محلی and معاملهٔ خوب are `medium`.
+- The English names in `content/programmes.json` are internal labels for filenames and IDs, not approved public translations.
 - `public/schedule-hero.jpg` is an AI-generated placeholder for the schedule hero. Replace it with a licensed photo before launch if the brand direction changes.
 - The footer and the "Listen room" copy still say the site is a preview. Update both when the first episode ships.
 

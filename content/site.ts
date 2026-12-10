@@ -10,6 +10,7 @@ export const site = {
 export const nav = [
   { href: "/#episodes", label: "قسمت‌ها" },
   { href: "/schedule", label: "برنامه‌ها" },
+  { href: "/programmes", label: "دوازده برنامه" },
   { href: "/#about", label: "دربارهٔ راز" },
   { href: "/#connect", label: "ارتباط با ما" },
   { href: "/#future", label: "چشم‌انداز" },
